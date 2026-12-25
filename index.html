@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050b1a" />
+  <meta name="description" content="J.A.R.V.I.S AI - KOYEL personal assistant" />
+  <title>J.A.R.V.I.S AI</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="hud-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="logo" id="jarvis-logo">
+      <span class="logo-main">J.A.R.V.I.S</span>
+      <span class="logo-sub">AI · ADVANCED EDITION</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="fullscreen-btn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      <button class="icon-btn hidden" id="install-btn" title="Install app">⬇</button>
+      <button class="icon-btn" id="settings-open" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- LEFT PANEL: status -->
+    <aside class="panel left-panel" aria-label="System status">
+      <section class="card">
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date">--</div>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="weather">আবহাওয়া</h3>
+        <div id="weather-body" class="muted">লোড হচ্ছে…</div>
+        <button class="link-btn" id="weather-refresh" data-i18n="refresh">রিফ্রেশ</button>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="system">সিস্টেম স্ট্যাটাস</h3>
+        <ul class="stats">
+          <li><span data-i18n="battery">ব্যাটারি</span><b id="sys-battery">—</b></li>
+          <li><span data-i18n="ram">RAM</span><b id="sys-ram">—</b></li>
+          <li><span data-i18n="storage">স্টোরেজ</span><b id="sys-storage">—</b></li>
+          <li><span data-i18n="network">নেটওয়ার্ক</span><b id="sys-net">—</b></li>
+          <li><span data-i18n="ai">AI সংযোগ</span><b id="sys-ai">—</b></li>
+        </ul>
+        <p class="note" data-i18n="sys_note">ব্রাউজার যতটুকু তথ্য দেয়, শুধু সেটুকুই দেখানো হয়।</p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="language">ভাষা</h3>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button data-lang="bn" class="lang-btn active">বাংলা</button>
+          <button data-lang="hi" class="lang-btn">हिन्दी</button>
+          <button data-lang="en" class="lang-btn">English</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER: KOYEL + voice -->
+    <section class="center-stage" aria-label="KOYEL">
+      <div class="holo-ring ring-1" aria-hidden="true"></div>
+      <div class="holo-ring ring-2" aria-hidden="true"></div>
+      <div id="stage" class="stage" aria-label="3D character KOYEL"></div>
+      <div class="stage-caption">
+        <div class="char-name">KOYEL</div>
+        <div id="status-text" class="status-text">প্রস্তুত</div>
+      </div>
+      <div class="mic-wrap">
+        <div class="sound-waves" id="waves" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button id="mic-btn" class="mic-btn" aria-label="Voice input" title="Voice">🎙</button>
+      </div>
+      <div class="voice-row">
+        <button id="stop-speak-btn" class="pill-btn hidden" data-i18n="stop_speaking">কথা থামাও</button>
+        <label class="toggle-line">
+          <input type="checkbox" id="wake-toggle" />
+          <span data-i18n="wake_word">"Hey JARVIS" শুনুক</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: greeting, actions, memory -->
+    <aside class="panel right-panel" aria-label="Quick actions">
+      <section class="card greeting">
+        <div id="greeting">নমস্কার! আমি KOYEL। আপনাকে কীভাবে সাহায্য করতে পারি?</div>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="quick_actions">কুইক অ্যাকশন</h3>
+        <div class="actions-grid">
+          <button class="action-btn" data-action="google" data-i18n="google_search">Google Search</button>
+          <button class="action-btn" data-action="youtube" data-i18n="youtube">YouTube</button>
+          <button class="action-btn" data-action="music" data-i18n="play_music">Play Music</button>
+          <button class="action-btn" data-action="time" data-i18n="time_date">সময় ও তারিখ</button>
+          <button class="action-btn" data-action="weather" data-i18n="weather">আবহাওয়া</button>
+          <button class="action-btn" data-action="website" data-i18n="open_website">ওয়েবসাইট খোলো</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="open_apps">অ্যাপ খোলো</h3>
+        <div class="actions-grid">
+          <button class="action-btn" data-action="app" data-app="whatsapp">WhatsApp</button>
+          <button class="action-btn" data-action="app" data-app="maps">Maps</button>
+          <button class="action-btn" data-action="app" data-app="gmail">Gmail</button>
+          <button class="action-btn" data-action="app" data-app="facebook">Facebook</button>
+        </div>
+        <p class="note" data-i18n="apps_note">ব্রাউজার থেকে অ্যাপ খোলা হয় ওয়েব সংস্করণে। ইনস্টল করা অ্যাপের জন্য Android-এর নিজস্ব অ্যাপ লঞ্চার লাগে।</p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="memory">স্মৃতি ও তথ্য</h3>
+        <form id="memory-form" class="memory-form">
+          <input id="memory-input" type="text" maxlength="500" placeholder="যেমন: আমার প্রিয় রং নীল" data-i18n-placeholder="memory_placeholder" />
+          <button type="submit" class="small-btn" data-i18n="save">সেভ</button>
+        </form>
+        <ul id="memory-list" class="memory-list"></ul>
+      </section>
+
+      <section class="card">
+        <button class="action-btn wide" id="more-toggle" data-i18n="more">আরও অপশন</button>
+        <div id="more-panel" class="hidden more-panel">
+          <button class="action-btn wide" id="clear-chat" data-i18n="clear_chat">চ্যাট মুছে ফেলো</button>
+          <button class="action-btn wide" id="reset-voice" data-i18n="reset_voice">ভয়েস রিসেট</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Chat area -->
+  <section class="chat" aria-label="Conversation">
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="লিখুন বা বলুন…" data-i18n-placeholder="chat_placeholder" />
+      <button type="submit" id="send-btn" class="send-btn" data-i18n="send">পাঠাও</button>
+    </form>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Settings modal -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <h3 id="settings-title" data-i18n="settings">সেটিংস</h3>
+      <label class="field">
+        <span data-i18n="voice_rate">ভয়েসের গতি</span>
+        <input type="range" id="voice-rate" min="0.7" max="1.3" step="0.05" value="1" />
+      </label>
+      <label class="field">
+        <span data-i18n="voice_pitch">ভয়েসের পিচ</span>
+        <input type="range" id="voice-pitch" min="0.8" max="1.4" step="0.05" value="1.1" />
+      </label>
+      <label class="toggle-line">
+        <input type="checkbox" id="speak-replies" checked />
+        <span data-i18n="speak_replies">উত্তর বলে শোনাও</span>
+      </label>
+      <p class="note" data-i18n="voice_note">ভয়েস তালিকা আপনার ব্রাউজার ও ফোনের উপর নির্ভর করে। বাংলা ভয়েস না থাকলে Google Text-to-Speech অ্যাপে বাংলা ভয়েস ডাউনলোড করুন।</p>
+      <div class="modal-actions">
+        <button class="small-btn" id="settings-close" data-i18n="close">বন্ধ করো</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/character.js"></script>
+  <script src="/js/voice.js"></script>
+  <script src="/js/actions.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
